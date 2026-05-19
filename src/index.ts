@@ -32,6 +32,7 @@ export * from "./types";
 
 // Styles
 import "./styles/index.css";
+import "virtual:uno.css";
 
 // Plugin
 const components: Record<string, Component> = {
