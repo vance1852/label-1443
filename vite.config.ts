@@ -1,11 +1,39 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
+import UnoCSS from "unocss/vite";
+import { resolve } from "path";
 
-// TODO: 需要补充完整的 vite 配置
-// 1. UnoCSS 插件集成
-// 2. 路径别名（@ 和 @nexa-ui）
-// 3. 库模式构建配置（build:lib 使用）
+export default defineConfig(({ mode }) => {
+  const isLib = mode === "lib";
 
-export default defineConfig({
-  plugins: [vue()],
+  return {
+    plugins: [vue(), UnoCSS()],
+    resolve: {
+      alias: {
+        "@": resolve(__dirname, "src"),
+        "@nexa-ui": resolve(__dirname, "src"),
+      },
+    },
+    ...(isLib
+      ? {
+          build: {
+            lib: {
+              entry: resolve(__dirname, "src/index.ts"),
+              name: "NexaUI",
+              formats: ["es", "umd"],
+              fileName: (format) =>
+                format === "es" ? "nexa-ui.js" : "nexa-ui.umd.cjs",
+            },
+            rollupOptions: {
+              external: ["vue"],
+              output: {
+                globals: {
+                  vue: "Vue",
+                },
+              },
+            },
+          },
+        }
+      : {}),
+  };
 });
