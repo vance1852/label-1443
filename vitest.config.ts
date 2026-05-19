@@ -1,18 +1,12 @@
 import { defineConfig } from "vitest/config";
-import vue from "@vitejs/plugin-vue";
-import { resolve } from "path";
+
+// TODO: 需要补充完整的 vitest 配置
+// 1. Vue 插件
+// 2. 测试环境
+// 3. 路径别名
 
 export default defineConfig({
-  plugins: [vue()],
   test: {
-    environment: "happy-dom",
-    globals: true,
     include: ["src/**/*.{test,spec}.{js,ts}"],
-  },
-  resolve: {
-    alias: {
-      "@": resolve(__dirname, "src"),
-      "@nexa-ui": resolve(__dirname, "src/components"),
-    },
   },
 });
